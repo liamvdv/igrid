@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0b0b0e">
+  <meta name="apple-mobile-web-app-title" content="Launchpad">
+  <link rel="apple-touch-icon"
+    href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAHXUlEQVR4nO2dr24kRxCHa1eHbmWfEpktMQkICDENCTiQ17j3CMx73GsEHAgJNQkICDExsxKdrT0UyQGWo814/lR3V9W0a7+Pne62qmV9+7ueGU/1Rjpgtzt/XHsN0M7hcL9Zew2rLACBT4M1BA9riMSnTZTcrk2QGMbwlNulMCKDBg+xzQu2yvzu3VdWS4EAPn/+u+nz1lKbFasRGXlzUiO5ldgmRUpkRuLTokRuC6mbCiAyaIkSu/qDWpkRGY7Ril0rddWHNDIjMsyhEbtG6m3pB5AZLNA4UnOjoUhoZAZLPKRWR/pSYUSGFpa2INrthyqhkRm8WXJIm9SLQiMzRGEhdfFFYckCAEppdWpW6LlvBDKDF3NuLaX0pNDIDGtSK3XTlgOgN0aFJp2hB2pS+oXQyAw9USq1esuBzLAWJe69Of5DxKtTtxfvzWrt7z4117h6+5fBSkSuv3zdXOPqmweDlYhc/3nWXOPt1T8GK3niy/Wb5X9UyW53/nj8FHEz/MuxD1mks6XIQ2rEthJ5SI3YViIPqRHbUuQhrWJPPR4/FjrkLoenzDX1vWSuqe0lc01tT5kj6oscCe2Vzt4yl/bxlLm0h6fMpT0iZGvtM+Xisbvch4ZUzAr9WtJZ2y8inbW9ItJZ2ysqnS36LTm5FWEwDLx+nh1mywGpmBSaBynQK3NuktCQii37Z8jCbnf+SEJDKhAaUjEqNBeE0DtTjpLQkAqEhlQgNKQCoSEVCA2pQGhIBUJDKhAaUoHQkAqEhlS4Cm0xN8Oyn8XsDC1LvSxmZ2hZ6uU5NyO6HwkNqXAXOiqltX0iUlrbIyKltT2iUtq7T0hCe0tdWt9T6tLanlKX1vaWLeJLsxl7Y8Xz10eZbTcNs+3KGBsNFi40gBVjQnNRCKlAaEgFQkMqEBpSgdCQCoSGVMQ+xBfbkbYW935vf7lsX4iI7H+8aa7x4fb79oWIyMf9b801Hq7sbt2eXY8fJeFB2H1oz9nMNWJbiTykRmwrkYfUiG0p8hBrsVe7D+09aLy0vpfMNbW9ZK6p7SlzRH2RAKGjpuZr+3jKXNrDU+bSHhGyRfThohBS4Sp05Jkmmn4R6aztFZHO2l5R6RzRj4SGVCA0pAKhIRUIDalAaEgFQkMqEBpSgdCQCoSGVCA0pAKhIRUIDalAaEgFQkMqEBpSgdCQCoSGVLgKHXkEhKafxagBLUu9LEYNaFnqFTlmwLsfCQ2pcBc6KqW1fSJSWtsjIqW1PaJS2rtPSEJ7S11a31Pq0tqeUpfW9pYt4ksTPsGfUWDTMAqsDI6kgFRwJAWkB6EhFQgNqUBoSAVCQyoQGlIRfySF0fG/In0dAWxx/O/F7c8GKxG52//UXOPh2+8MVvLE2R+/m9VaIu5ICkORh9SIbXmW9TE1YluJPKRGbEuRh1iLvd6RFI4y19T3krmmtpfMNbU9ZY6oLxJxJIWzzKV9PGUu7eEpc2mPCNki+nBRCKnwPZIiKJ21/SLSWdsrIp21vaLSOaIfCQ2pQGhIBUJDKhAaUoHQkAqEhlQgNKQCoSEVCA2pQGhIBUJDKhAaUoHQkAqEhlQgNKQCoSEVCA2p8D2SwmDMgGU/i1EDWpZ6WYwa0LLUK3LMgHc/EhpS4X8kRVBKa/tEpLS2R0RKa3tEpbR3n5gjKZylLq3vKXVpbU+pS2t7yxbxpYk/koJRYJMwCqwMjqSAVHAkBaQHoSEVCA2pQGhIBUJDKhAaUhF+JEVv9zd/+HDTvhAR+fXjZXONy43Nz+bmsf3ncnvx3mAlT+zvPpnVWiLsPnRvRx1YiTykRmwrkYfUiG0p8hBrsVe7D93bUQdeMtfU9pK5pranzBH1RQKE7u2oA0+ZS3t4ylzaI0K2iD5cFEIqXIXu7aiDiHTW9opIZ22vqHSO6EdCQyoQGlKB0JAKhIZUIDSkAqEhFQgNqUBoSAVCQypGhR77LSaAnphylISGVCA0pGJ7ONxv1l4EgAWHw/2GhIZUTArNhSH0ypybJDSkYivytPdYeyEALTw7PJvQbDugN5acdN1y9HZ2h8XsDC1LvSxmZ2hZ6hU5N8O7339CT207SGnohSkXj911vyjs7eyOiJTW9ohIaW2PqJT27qMSujWlezu7w1Pq0tqeUpfW9patpb7WwRfbjLHRYCJ248GYbTcNs+2m0Ww3RAqEFuHsFViHuXQeCv1iyzF3T5oLRIimRGaRiT00UkMPlMoswqNvSMak0KQ0rElNOossJDRSwxrUyizSuOVAarCm1alFoZe+EUgNViy5pPmtUFVCIzV4YyGzyMiDlTnmHro8w8MXKEEThiW/r1+0h9YUJq1Bi7XMIhUXhUgNFnjILFK45ThGs/0QYQsC/0cbdrWvBTa9S6iVWgSxT52S/7Vb3nE1eTkWsWGKKJGfMXvbu0TqZ5A7JzXXUFaTB8zHF9SIfQySvy5abwBYj9BwmcfRKjWcBh7zYFwHzCA2jOE52ChsYhJynzZR07lWGQGG3KfBGiPmuphph+A56GFG4r9uvR/Z5NGm1wAAAABJRU5ErkJggg==">
+  <link rel="manifest"
+    href="data:application/json;base64,eyJuYW1lIjogIkxhdW5jaHBhZCIsICJzaG9ydF9uYW1lIjogIkxhdW5jaHBhZCIsICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLCAib3JpZW50YXRpb24iOiAibGFuZHNjYXBlIiwgImJhY2tncm91bmRfY29sb3IiOiAiIzBiMGIwZSIsICJ0aGVtZV9jb2xvciI6ICIjMGIwYjBlIiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBZ0FBQUFJQUNBWUFBQUQwZU5UNkFBQVpvRWxFUVZSNG5PM2RyWktjTjlvR1lEa1ZsQ2w3eXFrd2s1QUZBU0dtU3hZRTdHbmtQQmJ1ZWVRMEZnUXMrYWhKUUVCSWlGa3Fyb25MUnFueUIxSzlNOVBUYi8rOC9VcDZwT2U2OEU1SGVyek9mVXRxTzg4S0lkM2N2UGpVZXcwQVcvanc0WTludmRmQVUzNVJPaEh3QUg5UkVQb3c5QWFFUGNCbGxJTDZETGdDZ1Erd0xZVmdld2E2QVlFUDBKWkNjRDBEWEVub0E4U2dES3hqYUJjUStnQ3hLUVBuTTZnVGhEN0FtSlNCNHd4bmdlQUhtSU1pY0ppaFBDRDBBZWFtRE53emlDTDRBYkpSQkpJWEFNRVBrRnZtSXBCeTQ0SWZnSWN5Rm9GVUd4YjhBQnlUcVFpazJLamdCK0FTR1lyQTlCdWNLZnh2YjEvMlhnTEFVWGQzNzNvdllUT3psNEJwTnpkcThBdDVZRmFqbG9OWmk4QjBteG9wK0lVOWtOMUlwV0MySWpEVlpxS0h2OEFIT0M1NklaaXBCRXl4a2NqQkwvUUIxb2xjQm1Zb0FzTnZJRnI0QzN5QU9xSVZndEZMd05DTGp4VCtnaCtnalVoRllPUVNNT1RDb3dTLzBBZm9LMG9aR0xFSURMZmdDT0V2K0FGaWlWQUVSaXNCUXkyMmQvZ0xmb0RZZWhlQmtVckFFQXZ0R2Z4Q0gyQk1QY3ZBQ0VVZy9BSjdoYi9nQjVoRHJ5SVF2UVI4MW5zQnh3aC9BSzdWNjkvcHZaK3RUd25iVG5vTVR2QUR6SzNIYlVEVW00Q1FpMm9kL29JZklKZldSU0JpQ1FpM29KYmhML2dCY210WkJLS1ZnRkRmQVJEK0FMVFVNZ3VpZlNjZ1RCdHBOUmpCRDhBaHJXNERvdHdFaExnQkVQNEE5TllxSTZMY0JIUXZBTUlmZ0NneWxZQ3UxeEF0QmlENEFWaWp4Wk5BeitlQWJqY0F3aCtBeUZwa1NNK2JnQzRGUVBnRE1JS1pTMER6cTRmYUd4WDhBTlJRKzBtZzlYTkEweHNBNFEvQXFHcG5UT3ViZ0dZRlFQZ0RNTHFaU2tDVEFpRDhBWmpGTENXZys5OERjQzNoRDBCck0yUlA5UUpRczhuTThBc0F3SmhxWmxDTFc0Q3FCVUQ0QXpDemtVdEF0UUlnL0FISVlOUVNNTngzQUlRL0FOR01tRTFWQ2tDdHhqTGlnQUhJb1ZaRzFjclV6UXVBOEFjZ3E1Rkt3S1lGUVBnRGtOMG9KU0Q4ZHdDRVB3Q2pHU0c3TmlzQU5VNy9Jd3dRQUE2cGtXRmJadTBtQlVENEE4QlRrVXRBK0NjQUFHQjdWeGNBcDM4QVdCYjFGaURjRFlEd0IyQTJFYlB0cWdLdzllay80b0FBWUF0Ylo5eTFHYnk2QUxUNjd4VURBSWRkazhWaG5nQ2MvZ0dZWGFTc1cxVUFYUDBEd0RwUm5nSzYzd0FJZndDeWlaQjlGeGNBYi84QUVNdWFiTzU2QXhDaEFRRkFENzB6OEtJQ3NPWHB2L2ZHQWFDM0xiUHcwb3p1L2gwQUFLQzlzd3VBMHo4QWJLL1hMWUFiQUFCSTZOazUveU9uLy9POC9lcTcza3RZNWRWdlAvWmVRaFd2di9pOTl4SldlL1B4eTk1TDJOenJ2NzN2dllUVjN2enl2UGNTcXZqaTlaKzlsN0RLeHplZjkxNUNGWGQzN3piN3JBOGYvamlaN3dyQWxVWU4vU1dqbDRHUlEzL0p5R1ZnNU5CZk1ub1pHRFgwbDh4VUJxWXVBRE9GLzJ6QnYyKzBJakJqOE84YnFRak1HUHo3UmlzQ3N3WC92bG1Ld0ZZbFlKTUNJUHdmbXozNDkwVXZBaG1DZjEva0lwQWgrUGRGTHdLekIvKytHWXBBcXhMZ1M0QVh5QmIrcGNUZWM4YndMeVh1dmpPR2Z5bXg5NTB0L0V2SnVlZTFqaFlBcC85N2tZT3d0b2g3anhxQ3JVVGJmK1FRYkNIaS9qTUg0ZWg3M3lvelQyVzRHNEF6UkF6QTFpTE5JRnI0OVJKbERoSERyNGRJY3hnOUFMZGdCcWNwQUNkRUNyN2VJc3dpU3VoRjBYc2VrVUl2Z2dqekVIejN6T0s0eFFMZytqOUc0RVhUY3lhOXd5NnFYbk9KRUhZUjlaeUx3SHRxMUptMGVBWndBN0JBK0Mvck1SdmhmMXpyK1FqLzQzck1aOVNnYThGc0RxdGFBRVkrL1FOQVQ3VXo5R0FCMlBKdi9odVIwLzlwTFdmazlIK2VWbk55K2o5UHl6azU0WjZXZVVaTG1WN3RCc0RwSHdDdVV6TkxmUWRnajlQLytWck15dW4vTXJYbjVmUi9tUmJ6eW55eXZaUlpQZmFrQUdTLy9nZUEyUnpLOWlvM0FLNy9BV0FidFRMVkU4QURydjh2VjNObXJ2L1hxVFUzMS8vcjFKeWJLKzNMbWRtOXpRdUEwejhBYkt0R3RqNHFBTjcvQVdCTyt4bnZDUUFBRWxJQUFDQ2hUUXVBOTM4QXFHUHJqUDFmQWZEK0R3QnplNWoxbmdBQUlLSE5Db0RyZndDb2E4dXNkUU1BQUFrcEFBQ1EwR2VsK0FJZ0FHU3h5L3hOYmdDOC93TkFHMXRscmljQUFFaElBUUNBaEJRQUFFaElBUUNBaEs0dUFMNEFDQUJ0YlpHOWJnQUFJS0hQL0IwQUFKREx6YzJMVDI0QUFDQWhCUUFBRWxJQUFDQWhCUUFBRXJxcUFQZ2pnQURReDdVWjdBWUFBQkpTQUFBZ0lRVUFBQkpTQUFBZ0lRVUFBQkpTQUFBZ0lRVUFBQkpTQUFBZ0lRVUFBQkpTQUFBZ0lRVUFBQkpTQUFBZ0lRVUFBQkpTQUFBZ0lRVUFBQkpTQUFBZ0lRVUFBQkpTQUFBZ0lRVUFBQkpTQUFBZ0lRVUFBQkpTQUI1NDlkdVB2WmN3bkpvemUvUHh5MnFmUGJOYWMzdnp5L01xbnp1N21uUDcrT2J6YXA4OUt6Tzdwd0FBUUVJS0FBQWtwQURzOFF4d3ZoYXo4Z3h3bWRyejhneHdtUmJ6Y3FWOVByTjZUQUVBZ0lRVWdBUGNBcHpXY2tadUFjN1RhazV1QWM3VGNrNU90cWVaMFZNS0FBQWtwQUFzY0F1d3JNZHMzQUljMTNvK2JnR082ekVmSjl4bFpuT1lBbkNFRXZCVXo1a29BWWYxbW9zU2NGalB1UWk2cDh4a21RSndnaEp3TDhJc2xJREhlczlEQ1hnc3dqd0UzajJ6T0U0Qk9FT0U0T3N0MGd4NmgxNFVVZVlRSWZRaWlEUUh3V2NHNTFBQXpoUXBBRnVMdVBjbzRkZEx0UDFIQ3I4ZUl1NC9jd0JtM3ZzbEZJQUxSQXpDMmlMdk9Wb0l0aEoxM3hGRHNJWEkrODRZaEJuM3ZOYXptNXNYbjliKzhPM3R5eTNYTXBTM1gzM1hld2xWUlE3K1ExNS84WHZ2SlZRWE5mZ1BlZjIzOTcyWFVGM2s0RC9raTlkLzlsNUNWVm1ELys3dTNlcWZWUUN1TkZzUkdDMzQ5ODFZQkVZSy9uMHpGb0hSZ24vZmJFVWdhL0R2S0FCQmpGb0dSZy85SlNPWGdaRkRmOG5JWldEMDBGOHlhaG5JSHZvUEtRQUFrTkExQmNDWEFBRWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdvYzk3TDJBbXI3LzR2ZmNTVm5uejhjdmVTNmppN1grKzdyMkUxVjc5ODlmZVM5amM5Mi8vM25zSnEvM3c2djk2TDZHSzk2OWY5bDdDS3MvZnZPdTloQ2s4dTdsNThXbnREOS9lanZsL25pMk5HdnBMUmk4REk0ZitrcEhMd01paHYyVDBNakJxNkMvSlhnYnU3dGJ2WHdGWWFiYmczemRhRVpneCtQZU5WQVJtRFA1OW94V0IyWUovWDlZaW9BQTBOSHZ3NzR0ZUJESUUvNzdJUlNCRDhPK0xYZ1JtRC81OTJZckFOUVhBbHdBdmtDMzhTNG05NTR6aFgwcmNmV2NNLzFKaTd6dGIrSmVTYzg5cktRQm5paHlFdFVYY2U5UVFiQ1hhL2lPSFlBc1I5NTg1Q0RQdi9SSUt3QmtpQm1CcmtXWVFMZng2aVRLSGlPSFhRNlE1Q0VBek9JY0NjRUtrNE9zdHdpeWloRjRVdmVjUktmUWlpREFQd1hmUExJNVRBSTZJRUhqUjlKeEo3N0NMcXRkY0lvUmRSRDNuSXZDZU1wTmxDc0FDNGIrc3gyeUUvM0d0NXlQOGorc3hIMEczekd3T1V3QUFJQ0VGNEFDbi85TmF6c2pwL3p5dDV1VDBmNTZXYzNMQ1BjMk1ubElBQUNBaEJXQ1AwLy81V3N6SzZmOHl0ZWZsOUgrWkZ2TnlzajJmV1QybUFBQkFRZ29BQUNTa0FEemcrdjl5TldmbStuK2RXbk56L2I5T3pibTUwcjZjbWQxVEFBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FBQWdJUVVBQUJKU0FCNTQ4L0hMM2tzWVRzMlp2ZnJucjlVK2UyYTE1dmJEcS8rcjhybXpxem0zNTIvZVZmdnNXWm5aUFFVQUFCSlNBQUFnSVFWZ2oyZUE4N1dZbFdlQXk5U2VsMmVBeTdTWWx5dnQ4NW5WWXdvQUFDU2tBQnpnRnVDMGxqTnlDM0NlVm5OeUMzQ2Vsbk55c2ozTmpKNVNBQUFnSVFWZ2dWdUFaVDFtNHhiZ3VOYnpjUXR3WEkvNU9PRXVNNXZERklBamxJQ25lczVFQ1RpczExeVVnTU42emtYUVBXVW15eFNBRTVTQWV4Rm1vUVE4MW5zZVNzQmpFZVloOE82WnhYRUt3QmtpQkY5dmtXYlFPL1NpaURLSENLRVhRYVE1Q0Q0ek9JY0NjS1pJQWRoYXhMMUhDYjllb3UwL1V2ajFFSEgvbVFNdzg5NHZvUUJjSUdJUTFoWjV6OUZDc0pXbys0NFlnaTFFM25mR0lNeTQ1N1dlM2R5OCtMVDJoMjl2WDI2NWxxRzgvdUwzM2t1b0tuTHdIL0wyUDEvM1hrSjFVWVAva08vZi9yMzNFcXFMSFB5SHZIODk5Nyt2c3diLzNkMzZmU3NBVjVxdENJd1cvUHRtTEFJakJmKytHWXZBYU1HL2I3WWlrRFg0ZHhTQUlFWXRBNk9IL3BLUnk4RElvYjlrNURJd2V1Z3ZHYlVNWkEvOWh4UUFBRWpvbWdMZ1M0QUFrSkFDQUFBSktRQUFrSkFDQUFBSktRQUFrSkFDQUFBSktRQUFrSkFDQUFBSktRQUFrSkFDQUFBSktRQUFrSkFDQUFBSktRQUFrSkFDQUFBSktRQUFrSkFDQUFBSktRQUFrSkFDQUFBSktRQUFrSkFDQUFBSmZkNTdBVE41L2JmM3ZaZXd5cHRmbnZkZVFoVmZ2UDZ6OXhKVysvaG12dCthWDczOWQrOGxyUGJicTMvMVhrSVY3Ny81dHZjU1Zubis4MCs5bHpDRlp6YzNMejZ0L2VIYjI1ZGJybVZJbzRiK2t0SEx3TWlodjJUa01qQnk2QzhadlF5TUd2cExzcGVCdTd0M3EzOVdBVmhwdHVEZk4xb1JtREg0OTQxVUJHWU0vbjJqRllIWmduOWYxaUtnQURRMGUvRHZpMTRFTWdUL3ZzaEZJRVB3NzR0ZUJHWVAvbjNaaXNBMUJjQ1hBQytRTGZ4TGliM25qT0ZmU3R4OVp3ei9VbUx2TzF2NGw1Snp6MnNwQUdlS0hJUzFSZHg3MUJCc0pkcitJNGRnQ3hIM256a0lNKy85RWdyQUdTSUdZR3VSWmhBdC9IcUpNb2VJNGRkRHBEa0lRRE00aHdKd1FxVGc2eTNDTEtLRVhoUzk1eEVwOUNLSU1BL0JkODhzamxNQWpvZ1FlTkgwbkVudnNJdXExMXdpaEYxRVBlY2k4SjR5azJVS3dBTGh2NnpIYklUL2NhM25JL3lQNnpFZlFiZk1iQTVUQUFBZ0lRWGdBS2YvMDFyT3lPbi9QSzNtNVBSL25wWnpjc0k5ell5ZVVnQUFJQ0VGWUkvVC8vbGF6TXJwL3pLMTUrWDBmNWtXODNLeVBaOVpQYVlBQUVCQ0NnQUFKS1FBUE9ENi8zSTFaK2I2ZjUxYWMzUDl2MDdOdWJuU3ZweVozVk1BQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBSG5qenkvUGVTeGhPelpsOWZQTjV0YytlV2EyNS9mYnFYMVUrZDNZMTUvYjg1NStxZmZhc3pPeWVBZ0FBQ1NrQUFKQ1FBckRITThENVdzektNOEJsYXMvTE04QmxXc3pMbGZiNXpPb3hCUUFBRWxJQURuQUxjRnJMR2JrRk9FK3JPYmtGT0UvTE9UblpubVpHVHlrQUFKQ1FBckRBTGNDeUhyTnhDM0JjNi9tNEJUaXV4M3ljY0plWnpXRUt3QkZLd0ZNOVo2SUVITlpyTGtyQVlUM25JdWllTXBObENzQUpTc0M5Q0xOUUFoN3JQUThsNExFSTh4QjQ5OHppT0FYZ0RCR0NyN2RJTStnZGVsRkVtVU9FMElzZzBod0VueG1jUXdFNFU2UUFiQzNpM3FPRVh5L1I5aDhwL0hxSXVQL01BWmg1NzVkUUFDNFFNUWhyaTd6bmFDSFlTdFI5Und6QkZpTHZPMk1RWnR6eldzOXVibDU4V3Z2RHQ3Y3Z0MXpMVUY3LzdYM3ZKVlFWT2ZnUCtlTDFuNzJYVUYzVTREL2txN2YvN3IyRTZpSUgveUh2di9tMjl4S3F5aHI4ZDNmdlZ2K3NBbkNsMllyQWFNRy9iOFlpTUZMdzc1dXhDSXdXL1B0bUt3SlpnMzlIQVFoaTFESXdldWd2R2JrTWpCejZTMFl1QTZPSC9wSlJ5MEQyMEg5SUFRQ0FoSzRwQUw0RUNBQUpLUUFBa0pBQ0FBQUpLUUFBa0pBQ0FBQUpLUUFBa0pBQ0FBQUpLUUFBa0pBQ0FBQUpLUUFBa0pBQ0FBQUpLUUFBa0pBQ0FBQUpLUUFBa0pBQ0FBQUpLUUFBa0pBQ0FBQUpLUUFBa0pBQ0FBQUpLUUFBa0pBQ0FBQUpmZDU3QVRONS84MjN2WmV3eXZPZmYrcTloQ3IrOGYydnZaZXcybjkvK0xyM0VqYjM5Yk14ZjMrVVVzcXZuK2I4UGZMMnErOTZMMkdWVjcvOTJIc0pVM2gyYy9QaTA5b2Z2cjE5dWVWYWhqUnE2QzhadlF5TUhQcExSaTRESTRmK2t0SEx3S2lodnlSN0diaTdlN2Y2WnhXQWxXWUwvbjJqRllFWmczL2ZTRVZneHVEZk4xb1JtQzM0OTJVdEFncEFRN01ILzc3b1JTQkQ4TytMWEFReUJQKys2RVZnOXVEZmw2MElYRk1BZkFud0F0bkN2NVRZZTg0WS9xWEUzWGZHOEM4bDlyNnpoWDhwT2ZlOGxnSndwc2hCV0Z2RXZVY053VmFpN1Q5eUNMWVFjZitaZ3pEejNpK2hBSndoWWdDMkZta0cwY0t2bHloemlCaCtQVVNhZ3dBMGczTW9BQ2RFQ3I3ZUlzd2lTdWhGMFhzZWtVSXZnZ2p6RUh6M3pPSTRCZUNJQ0lFWFRjK1o5QTY3cUhyTkpVTFlSZFJ6TGdMdktUTlpwZ0FzRVA3TGVzeEcrQi9YZWo3Qy83Z2U4eEYweTh6bU1BVUFBQkpTQUE1dytqK3Q1WXljL3MvVGFrNU8vK2RwT1NjbjNOUE02Q2tGQUFBU1VnRDJPUDJmcjhXc25QNHZVM3RlVHYrWGFURXZKOXZ6bWRWakNnQUFKS1FBQUVCQ0NzQURydjh2VjNObXJ2L1hxVFUzMS8vcjFKeWJLKzNMbWRrOUJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNBaEJRQUFFbElBQUNDaHF3ckEzZDI3cmRZQkFGemcyZ3gyQXdBQUNTa0FBSkNRQWdBQUNTa0FBSkRRWng4Ky9QR3M5eUlBZ0hZK2ZQamptUnNBQUVqbzZnTGdqd0lDUUZ0YlpLOGJBQUJJU0FFQWdJUVVBQUJJU0FFQWdJUTJLUUMrQ0FnQWJXeVZ1WitWOHRlZkI5emswd0NBMEhhWjd3a0FBQkpTQUFBZ29jMEtnTzhCQUVCZFcyYXRHd0FBU09oL0JjQVhBUUZnYmcremZ0TWJBTThBQUZESDFobnJDUUFBRWxJQUFDQ2hSd1hBOXdBQVlFNzdHYi81RFlEdkFRREF0bXBrcXljQUFFaW9TZ0VZOVJiZytjOC85VjdDY0dyTzdMOC9mRjN0czJkV2EyNi9mdkw3WTQyYWMzdjEyNC9WUG50V0k4NnNWcVkrS1FDK0J3QUFjem1VN1o0QUFDQ2hhZ1hBTThEOFdzektNOEJsYXMvTE04QmxXc3hyeEN2dFhrYWNWYzBzUFZnQVBBTUF3QnlXTXIzcUU0QmJnSG0xbkpGYmdQTzBtcE5iZ1BPMG5OT0lKOXZXUnB4UjdRejFIUUFBU0dpeEFHejFET0FXWUQ0OVp1TVc0TGpXODNFTGNGeVArWXg0d20xbHhObHNsWjNIc3R3TndCRkt3Rk05WjZJRUhOWnJMa3JBWVQzbk1tTFExV1lteXhTQUU1U0FleEZtb1FRODFuc2VTc0JqRWVZaDhPNlp4WEZIQzBEMlo0Q2RDTUhYVzZRWjlBNjlLS0xNSVVMb1JSQnBEb0p2N0JtMHVQNHZ4UTNBMlNJRllHc1I5eDRsL0hxSnR2OUk0ZGREeFAyUEhJRFh5cnozUzV3c0FHNEI3a1VNd3RvaTd6bGFDTFlTZGQ4UlE3Q0Z5UHZPR0lTajc3blY2YitVVXM0Szk1dWJGNSt1WDg1ZmJtOWZidlZSWGIzLzV0dmVTNmdxY3ZBZjhvL3ZmKzI5aE9xaUJ2OGhYeitiKy9kSEtiR0QvNUMzWDMzWGV3bFZqUjc4cFd4N1VGWUFHcGl0Q0l3Vy9QdG1MQUlqQmYrK0dZdkFhTUcvYjdZaU1FUHc3NFFzQUtVb0FlY1l0UXlNSHZwTFJpNERJNGYra3BITHdPaWh2MlRVTWpCVDZPKzBEdjlTRkFBQTZLNUhBVGo3VHdGcytSOEltdUVMZ1FDd2hSN2hYNG8vQmdnQUtWMVVBTndDQU1CMmVwMytTK2w4QTZBRUFKQlY3d3k4dUFCc2VRc0FBRnh2VFRaMy93NUE3d1lFQUsxRnlMNVZCV0RyVzRBSWd3Q0FGcmJPdkxXWjNQMEdZRWNKQUdCMmtiSnVkUUh3WFFBQTZPdWFMTDdxQnNCVEFBQ2NKOHJWLzA2WUo0QWRKUUNBMlVUTXRxc0xRSTJuZ0lpREFvQTFhbVRhRnRrYjdnWUFBS2h2a3dMZ0ZnQUFub3A2K2k5bHd4c0FKUUFBN2tVTy8xSUdlQUpRQWdBWXpRalp0V2tCcVBWM0E0d3dTQUFvcFY1bWJaMnhtOThBS0FFQVpEVksrSmRTNlFsQUNRQWdtNUhDdjVRQnZnT3dUd2tBSUpvUnM2bGFBYWo1M3dvWWNkQUF6S2xtSnRYTTBxbzNBRW9BQURNYk5meExhZkFFb0FRQU1LT1J3NytVQWI4RHNFOEpBS0MxR2JLblNRR28zV1JtK0lVQVlBeTFNNmZGNmIrVWhqY0FTZ0FBbzVzbC9FdHAvQVNnQkFBd3FwbkN2NVJTbXY3RGRtNXVYbnlxL2MrNHZYMVoreDhCUUFJdERwZXR3NytVVGw4Q2JMRlJ0d0VBWEd2VzhDK2w0NThDVUFJQWlHem04QytsMHhQQVF5MmVBMHJ4SkFEQWVWb2RIbnVHZnlrQi9oNkFWZ053R3dEQUtWbkN2NVFBQmFBVUpRQ0EvaktGZnlrQm5nQWVhdlVjVUlvbkFRRCswdkp3R0NYOFN3bHlBN0RUY2pCdUF3RElHdjZsQkxzQjJHbDVFMUNLMndDQWJGb2ZBcU9GZnlsQkMwQXA3VXRBS1lvQXdPeDYzUDVHRFA5U0FoZUFVdnFVZ0ZJVUFZRFo5SHIyalJyK3BRVDdEc0MrWG9Qei9RQ0FlUWovdzBJdmJxZlhUVUFwYmdNQVJ0WHpNQmM5L0VzWnBBRHM5Q3dDcFNnREFOSDF2c0VkSWZoM2hsbm9UdThTVUlvaUFCQk43K0F2WmF6d0wyWEFBbEJLakJKUWlpSUEwRnVFNEM5bHZQQXZaZEFDc0JPbENKU2lEQUMwRWlYMFN4a3orSGVHWGZoT3BCSlFpaUlBVUV1azRDOWw3UEF2WllJQ1VFcThFdkNRUWdDd1RyVEFmMmowOEM5bGtnS3dFN2tJbEtJTUFKd1NPZlJMbVNQNGQ2Ylp5RTcwRXZDUVFnQmtGejN3SDVvcC9FdVpzQURzakZRRUhsSUtnRm1ORlBZUHpSYjhPMU51NnFGUmk4QWh5Z0VRM2FnaGY4aXN3Yjh6OWVaMlppb0JBTlEzZS9pWGtxUUE3Q2dDQUJ5VElmaDMwbXowSVVVQWdJY3lCZjlPdWcwL3BBZ0E1Sll4K0hmU2J2d2hSUUFnbDh6QnY1TitBQThwQWdCekUvejNER0tCTWdBd0I2Ri9tS0djb0FnQWpFbndIMmM0RjFBR0FHSVQrdWN6cUpXVUFZQVloUDQ2aHJZQlpRQ2dMYUYvUFFPc1FDRUEySmJBMzU2Qk5xQVFBRnhHNE5kbndKMG9CUUIvRWZaOUdIcFFDZ0l3Q3dFZjAvOERQQnlyWEtvR1lvSUFBQUFBU1VWT1JLNUNZSUk9IiwgInNpemVzIjogIjUxMng1MTIiLCAidHlwZSI6ICJpbWFnZS9wbmciLCAicHVycG9zZSI6ICJhbnkgbWFza2FibGUifV19">
+  <title>Launchpad</title>
+  <style>
+    :root {
+      --chassis-1: #1a1a1f;
+      --chassis-2: #0a0a0d;
+      --bezel: #26262d;
+      --ink: #d7d7df;
+      --ink-dim: #7a7a86;
+      --amber: #ffb13b;
+      --pad-off: #1c1c22;
+      --gap: clamp(3px, 0.9vmin, 9px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      width: 100%;
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      background: #000;
+      color: var(--ink);
+      font-family: ui-sans-serif, -apple-system, "SF Pro Text", system-ui, sans-serif;
+    }
+
+    .stage {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(6px, 1.4vmin, 16px);
+      padding: clamp(8px, 1.8vmin, 20px);
+      background:
+        radial-gradient(120% 90% at 50% -10%, #1c1c22 0%, #050507 70%);
+    }
+
+    /* ---- top control bar (the "screen" of the unit) ---- */
+    .bar {
+      width: min(94vw, 82dvh);
+      max-width: 760px;
+      display: flex;
+      align-items: center;
+      gap: clamp(6px, 1.4vmin, 14px);
+      flex-wrap: wrap;
+      padding: clamp(6px, 1.2vmin, 12px) clamp(10px, 1.6vmin, 16px);
+      background: linear-gradient(180deg, #161619, #0c0c0f);
+      border: 1px solid #2a2a31;
+      border-radius: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 6px 20px rgba(0, 0, 0, .5);
+    }
+
+    .word {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      margin-right: auto;
+    }
+
+    .word b {
+      font-weight: 800;
+      letter-spacing: .14em;
+      font-size: clamp(13px, 1.9vmin, 18px);
+    }
+
+    .word b span {
+      color: var(--amber);
+    }
+
+    .word small {
+      font-size: clamp(8px, 1.1vmin, 10px);
+      letter-spacing: .34em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .ctl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctl .lbl {
+      font-size: clamp(7px, 1vmin, 9px);
+      letter-spacing: .22em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid #33333c;
+      background: #202027;
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font: inherit;
+      font-weight: 600;
+      font-size: clamp(10px, 1.4vmin, 13px);
+      cursor: pointer;
+      min-width: 34px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .02em;
+    }
+
+    .chip:active {
+      background: #2c2c35;
+    }
+
+    .chip.wide {
+      min-width: 74px;
+    }
+
+    .bpm {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: clamp(15px, 2.3vmin, 22px);
+      min-width: 3ch;
+      text-align: center;
+      color: #fff;
+    }
+
+    input[type=range] {
+      width: clamp(70px, 12vmin, 120px);
+      accent-color: var(--amber);
+    }
+
+    .slider {
+      position: relative;
+      width: clamp(70px, 12vmin, 120px);
+      height: 22px;
+      border-radius: 11px;
+      background: #202027;
+      border: 1px solid #33333c;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .slider-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 80%;
+      border-radius: 11px;
+      background: linear-gradient(90deg, #ff9f1c, #ffcf6b);
+      pointer-events: none;
+    }
+
+    .slider-knob {
+      position: absolute;
+      top: 50%;
+      left: 80%;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .5);
+      pointer-events: none;
+    }
+
+    /* ---- the launchpad unit ---- */
+    .unit {
+      width: min(94vw, 82dvh);
+      max-width: 760px;
+      aspect-ratio: 1;
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      grid-template-rows: repeat(9, 1fr);
+      gap: var(--gap);
+      padding: clamp(8px, 1.8vmin, 20px);
+      border-radius: clamp(16px, 2.6vmin, 26px);
+      background: linear-gradient(155deg, var(--chassis-1), var(--chassis-2));
+      border: 1px solid #000;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .06),
+        inset 0 0 0 1px rgba(255, 255, 255, .02),
+        0 20px 50px rgba(0, 0, 0, .6);
+    }
+
+    .cell {
+      position: relative;
+    }
+
+    /* square rubber pads */
+    .pad {
+      border-radius: 18%;
+      background: var(--pad-off);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04), inset 0 -2px 5px rgba(0, 0, 0, .5);
+      transition: background .07s linear, box-shadow .07s linear, filter .07s linear, transform .05s ease;
+    }
+
+    .pad.lit {
+      background: var(--c);
+      box-shadow: 0 0 12px var(--c), 0 0 26px color-mix(in srgb, var(--c) 55%, transparent), inset 0 0 0 1px rgba(255, 255, 255, .25);
+    }
+
+    .pad.tint {
+      background: color-mix(in srgb, var(--c) 20%, #101015);
+    }
+
+    .pad.hit {
+      transform: scale(.9);
+      filter: brightness(1.7);
+    }
+
+    .pad.held {
+      background: var(--c);
+      box-shadow: 0 0 16px var(--c), 0 0 34px color-mix(in srgb, var(--c) 60%, transparent), inset 0 0 0 1px rgba(255, 255, 255, .35);
+    }
+
+    .pad.beat {
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .85), 0 0 14px rgba(255, 255, 255, .4);
+    }
+
+    .pad.beat.lit {
+      filter: brightness(1.5);
+    }
+
+    .pad.weak {
+      opacity: .5;
+    }
+
+    /* round function + scene buttons */
+    .btn {
+      border-radius: 50%;
+      margin: 11%;
+      background: radial-gradient(circle at 50% 35%, #2a2a31, #141418);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05), inset 0 -2px 4px rgba(0, 0, 0, .6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .08s, box-shadow .08s, color .08s;
+    }
+
+    .btn span {
+      font-size: clamp(6px, 1.05vmin, 10px);
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--ink-dim);
+      text-align: center;
+      line-height: 1;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .btn.lit {
+      background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 75%, #fff 0%), var(--c));
+      box-shadow: 0 0 14px var(--c), 0 0 28px color-mix(in srgb, var(--c) 55%, transparent);
+    }
+
+    .btn.lit span {
+      color: #0a0a0a;
+    }
+
+    .btn.dim span {
+      opacity: .4;
+    }
+
+    .btn:active {
+      filter: brightness(1.25);
+    }
+
+    .corner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--amber);
+      font-weight: 900;
+      font-size: clamp(9px, 1.5vmin, 14px);
+      letter-spacing: .05em;
+      opacity: .85;
+    }
+
+    /* start overlay (required for iOS audio gesture) */
+    .gate {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(120% 90% at 50% 30%, #15151b, #050506 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+      padding: 28px;
+    }
+
+    .gate h1 {
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: .16em;
+      font-size: clamp(22px, 4vmin, 34px);
+    }
+
+    .gate h1 span {
+      color: var(--amber);
+    }
+
+    .gate p {
+      margin: 0;
+      color: var(--ink-dim);
+      max-width: 34ch;
+      line-height: 1.6;
+      font-size: clamp(12px, 1.7vmin, 15px);
+    }
+
+    .go {
+      margin-top: 6px;
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      padding: 16px 34px;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 800;
+      letter-spacing: .08em;
+      color: #1a1205;
+      background: linear-gradient(180deg, #ffcf6b, #ff9f1c);
+      box-shadow: 0 0 30px rgba(255, 159, 28, .45);
+    }
+
+    .gate .tips {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 10px;
+      color: var(--ink-dim);
+      font-size: clamp(10px, 1.4vmin, 12px);
+    }
+
+    .gate .tips b {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .hide {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
+      transform: translateX(-50%) translateY(18px);
+      width: min(86vw, 440px);
+      background: rgba(20, 20, 24, .96);
+      border: 1px solid #34343d;
+      color: var(--ink);
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, .55);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s, transform .25s;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast b {
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      .pad,
+      .btn {
+        transition: none;
+      }
+    }
+
+    /* Landscape: title + controls move to a vertical side rail so the
+     square grid can use the full screen height. */
+    @media (orientation:landscape) {
+      .stage {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(8px, 1.6vmin, 20px);
+        padding: clamp(6px, 1.2vmin, 16px);
+      }
+
+      .bar {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: nowrap;
+        gap: clamp(12px, 2.4vmin, 26px);
+        width: clamp(140px, 17vw, 190px);
+        height: min(97dvh, calc(100dvw - 230px));
+        max-width: none;
+        padding: clamp(12px, 2vmin, 20px) clamp(8px, 1vw, 14px);
+      }
+
+      .word {
+        display: block;
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        text-align: center;
+        margin: 0;
+      }
+
+      .word b {
+        letter-spacing: .18em;
+        font-size: clamp(15px, 2.4vmin, 25px);
+      }
+
+      .word small {
+        margin: 7px 0 0;
+      }
+
+      .bar .ctl {
+        flex: 0 0 auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px 7px;
+      }
+
+      .bar input[type=range] {
+        width: clamp(74px, 9vw, 120px);
+      }
+
+      .chip.wide {
+        min-width: 60px;
+      }
+
+      #fsBtn {
+        width: 100%;
+      }
+
+      .unit {
+        width: auto;
+        height: min(97dvh, calc(100dvw - 230px));
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="gate" id="gate">
+    <h1>LAUNCH<span>PAD</span></h1>
+    <p>A playable grid instrument — no hardware needed. Built for touch, so use as many fingers as you like.</p>
+    <button class="go" id="go">Tap to start</button>
+    <div class="tips">
+      <span><b>SEQ</b> tap to build beats</span>
+      <span><b>DRUMS</b> finger-drum live</span>
+      <span><b>KEYS</b> play in any scale</span>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="bar">
+      <div class="word"><b>LAUNCH<span>PAD</span></b><small>mini · web edition</small></div>
+
+      <div class="ctl">
+        <div class="lbl">BPM</div>
+        <button class="chip" id="bpmDown">&minus;</button>
+        <div class="bpm" id="bpm">120</div>
+        <button class="chip" id="bpmUp">+</button>
+      </div>
+      <div class="ctl" id="scaleCtl">
+        <div class="lbl">Scale</div>
+        <button class="chip wide" id="scaleBtn">Penta&minus;</button>
+      </div>
+      <div class="ctl" id="octCtl">
+        <div class="lbl">Oct</div>
+        <button class="chip" id="octDown">&minus;</button>
+        <div class="bpm" id="octVal" style="min-width:1.6ch;font-size:clamp(13px,2vmin,18px)">0</div>
+        <button class="chip" id="octUp">+</button>
+      </div>
+      <div class="ctl">
+        <div class="lbl">Vol</div>
+        <div class="slider" id="vol">
+          <div class="slider-fill" id="volFill"></div>
+          <div class="slider-knob" id="volKnob"></div>
+        </div>
+      </div>
+      <button class="chip" id="fsBtn">Fullscreen</button>
+    </div>
+
+    <div class="unit" id="unit"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    "use strict";
+    (function () {
+
+      /* ---------------------------------------------------------------- audio */
+      const AC = window.AudioContext || window.webkitAudioContext;
+      let ctx, master, limiter, revInput, noise;
+
+      function buildAudio() {
+        ctx = new AC({ latencyHint: "interactive" });
+        limiter = ctx.createDynamicsCompressor();
+        limiter.threshold.value = -6; limiter.knee.value = 0; limiter.ratio.value = 20;
+        limiter.attack.value = 0.003; limiter.release.value = 0.25;
+        master = ctx.createGain(); master.gain.value = 0.8;
+        master.connect(limiter).connect(ctx.destination);
+
+        // simple algorithmic reverb via generated impulse
+        const rev = ctx.createConvolver();
+        rev.buffer = makeImpulse(1.4, 2.6);
+        revInput = ctx.createGain(); revInput.gain.value = 1;
+        const revOut = ctx.createGain(); revOut.gain.value = 0.85;
+        revInput.connect(rev).connect(revOut).connect(limiter);
+
+        // shared noise buffer
+        noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+        const d = noise.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      function makeImpulse(seconds, decay) {
+        const len = ctx.sampleRate * seconds;
+        const buf = ctx.createBuffer(2, len, ctx.sampleRate);
+        for (let ch = 0; ch < 2; ch++) {
+          const c = buf.getChannelData(ch);
+          for (let i = 0; i < len; i++) c[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+        }
+        return buf;
+      }
+      function noiseSrc() { const s = ctx.createBufferSource(); s.buffer = noise; s.loop = true; return s; }
+      function env(node, t, peak, atk, dec) {
+        const g = node.gain; g.cancelScheduledValues(t);
+        g.setValueAtTime(0.0001, t); g.exponentialRampToValueAtTime(peak, t + atk);
+        g.exponentialRampToValueAtTime(0.0001, t + atk + dec);
+      }
+      function sendRev(node, amt) { const g = ctx.createGain(); g.gain.value = amt; node.connect(g).connect(revInput); }
+
+      /* ---- drum synths: (t = start time, v = velocity 0..1, pm = pitch mult) ---- */
+      function dKick(t, v, pm) {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.setValueAtTime(150 * pm, t); o.frequency.exponentialRampToValueAtTime(48 * pm, t + 0.12);
+        env(g, t, v, 0.004, 0.32); o.connect(g).connect(master); o.start(t); o.stop(t + 0.4);
+      }
+      function dSnare(t, v, pm) {
+        const n = noiseSrc(), nf = ctx.createBiquadFilter(), ng = ctx.createGain();
+        nf.type = "highpass"; nf.frequency.value = 1400 * pm; env(ng, t, v * 0.9, 0.002, 0.18);
+        n.connect(nf).connect(ng).connect(master); sendRev(ng, 0.12); n.start(t); n.stop(t + 0.25);
+        const o = ctx.createOscillator(), og = ctx.createGain();
+        o.type = "triangle"; o.frequency.value = 190 * pm; env(og, t, v * 0.5, 0.002, 0.1);
+        o.connect(og).connect(master); o.start(t); o.stop(t + 0.12);
+      }
+      function dHat(t, v, pm, open) {
+        const n = noiseSrc(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        f.type = "highpass"; f.frequency.value = 7000 * pm; env(g, t, v * 0.6, 0.001, open ? 0.32 : 0.045);
+        n.connect(f).connect(g).connect(master); n.start(t); n.stop(t + (open ? 0.4 : 0.08));
+      }
+      function dClap(t, v, pm) {
+        const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1100 * pm; f.Q.value = 1.4;
+        f.connect(master); sendRev(f, 0.18);
+        [0, 0.012, 0.024, 0.05].forEach((off, i) => {
+          const n = noiseSrc(), g = ctx.createGain(); env(g, t + off, v * (i === 3 ? 0.7 : 0.5), 0.001, i === 3 ? 0.12 : 0.02);
+          n.connect(g).connect(f); n.start(t + off); n.stop(t + off + 0.16);
+        });
+      }
+      function dTom(t, v, pm) {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(220 * pm, t); o.frequency.exponentialRampToValueAtTime(90 * pm, t + 0.18);
+        env(g, t, v, 0.003, 0.28); o.connect(g).connect(master); o.start(t); o.stop(t + 0.35);
+      }
+      function dRim(t, v, pm) {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "square"; o.frequency.value = 440 * pm; env(g, t, v * 0.6, 0.001, 0.03);
+        o.connect(g).connect(master); o.start(t); o.stop(t + 0.05);
+      }
+      function dPerc(t, v, pm) {
+        [540, 800].forEach(fr => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "square"; o.frequency.value = fr * pm; env(g, t, v * 0.4, 0.002, 0.16);
+          o.connect(g).connect(master); o.start(t); o.stop(t + 0.2);
+        });
+      }
+      const KIT = [
+        { name: "KICK", f: dKick },
+        { name: "SNARE", f: dSnare },
+        { name: "C-HAT", f: (t, v, p) => dHat(t, v, p, false) },
+        { name: "O-HAT", f: (t, v, p) => dHat(t, v, p, true) },
+        { name: "CLAP", f: dClap },
+        { name: "TOM", f: dTom },
+        { name: "RIM", f: dRim },
+        { name: "PERC", f: dPerc },
+      ];
+      function playDrum(i, t, v, pm) { KIT[i].f(t, v == null ? 0.95 : v, pm == null ? 1 : pm); }
+
+      /* ---- keys voice (gated note on/off, polyphonic) ---- */
+      function startVoice(freq, v) {
+        const t = ctx.currentTime;
+        const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+        o1.type = "sawtooth"; o2.type = "sawtooth";
+        o1.frequency.value = freq; o2.frequency.value = freq; o2.detune.value = 7;
+        const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 6;
+        lp.frequency.setValueAtTime(freq * 8 + 400, t);
+        lp.frequency.exponentialRampToValueAtTime(freq * 2.2 + 300, t + 0.35);
+        const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime((v || 0.8) * 0.32, t + 0.012);
+        g.gain.exponentialRampToValueAtTime((v || 0.8) * 0.2, t + 0.25);
+        o1.connect(lp); o2.connect(lp); lp.connect(g).connect(master); sendRev(g, 0.22);
+        o1.start(t); o2.start(t);
+        return {
+          o1, o2, g, stop() {
+            const r = ctx.currentTime; g.gain.cancelScheduledValues(r);
+            g.gain.setValueAtTime(g.gain.value, r); g.gain.exponentialRampToValueAtTime(0.0001, r + 0.18);
+            o1.stop(r + 0.2); o2.stop(r + 0.2);
+          }
+        };
+      }
+
+      /* ---------------------------------------------------------------- state */
+      const COLORS = ["#ff2e63", "#ff7b2e", "#ffd23f", "#7bff5a", "#2effa3", "#2ee0ff", "#5a7bff", "#c45aff"];
+      const SCALES = [
+        { n: "Nat Min", s: [0, 2, 3, 5, 7, 8, 10] },
+        { n: "Nat Maj", s: [0, 2, 4, 5, 7, 9, 11] },
+        { n: "Dorian", s: [0, 2, 3, 5, 7, 9, 10] },
+        { n: "Phrygian", s: [0, 1, 3, 5, 7, 8, 10] },
+        { n: "Mixolyd", s: [0, 2, 4, 5, 7, 9, 10] },
+        { n: "Mel Min", s: [0, 2, 3, 5, 7, 9, 11] },
+        { n: "Harm Min", s: [0, 2, 3, 5, 7, 8, 11] },
+        { n: "Bebop", s: [0, 2, 3, 4, 5, 7, 9, 10] },
+        { n: "Blues", s: [0, 3, 5, 6, 7, 10] },
+        { n: "Pent Min", s: [0, 3, 5, 7, 10] },
+        { n: "Hung Min", s: [0, 2, 3, 6, 7, 8, 11] },
+        { n: "Ukr Dor", s: [0, 2, 3, 6, 7, 9, 10] },
+        { n: "Marva", s: [0, 1, 4, 6, 7, 9, 11] },
+        { n: "Todi", s: [0, 1, 3, 6, 7, 8, 11] },
+        { n: "Whole", s: [0, 2, 4, 6, 8, 10] },
+        { n: "Hiraj", s: [0, 2, 3, 7, 8] },
+      ];
+      const state = {
+        mode: "SEQ",            // SEQ | DRUMS | KEYS
+        bpm: 120,
+        playing: false,
+        scaleIdx: 0,           // Natural Minor (Launchpad Pro default; clean triads)
+        octave: 0,
+        activePat: 0,
+        patterns: Array.from({ length: 8 }, () => Array.from({ length: 8 }, () => new Array(8).fill(false))),
+        displayStep: -1,
+      };
+
+      /* ---------------------------------------------------------------- build DOM */
+      const unit = document.getElementById("unit");
+      const pads = [];        // pads[r][c]
+      const topBtns = [];     // 8
+      const sideBtns = [];    // 8
+
+      const TOP = [
+        { id: "play", label: "PLAY", c: "#7bff5a" },
+        { id: "stop", label: "STOP", c: "#ff2e63" },
+        { id: "seq", label: "SEQ", c: "#ffd23f" },
+        { id: "drums", label: "DRUMS", c: "#2ee0ff" },
+        { id: "keys", label: "KEYS", c: "#c45aff" },
+        { id: "note", label: "NOTE", c: "#2effa3" },
+        { id: "chord", label: "CHORD", c: "#ff7b2e" },
+        { id: "clear", label: "CLEAR", c: "#9aa0aa" },
+      ];
+
+      function makeCell(cls) { const d = document.createElement("div"); d.className = "cell " + cls; return d; }
+
+      // row 0: top buttons (cols 0..7) + corner (col 8)
+      TOP.forEach((b, i) => {
+        const cell = makeCell("btn"); cell.style.setProperty("--c", b.c);
+        cell.dataset.kind = "top"; cell.dataset.id = b.id;
+        cell.innerHTML = '<span>' + b.label + '</span>';
+        cell.style.gridColumn = (i + 1); cell.style.gridRow = 1;
+        unit.appendChild(cell); topBtns.push(cell);
+      });
+      const corner = makeCell("corner"); corner.textContent = "◢"; corner.style.gridColumn = 9; corner.style.gridRow = 1;
+      unit.appendChild(corner);
+
+      // rows 1..8: 8x8 pads (cols 0..7) + side buttons (col 8)
+      for (let r = 0; r < 8; r++) {
+        pads[r] = [];
+        for (let c = 0; c < 8; c++) {
+          const cell = makeCell("pad");
+          cell.dataset.kind = "pad"; cell.dataset.r = r; cell.dataset.c = c;
+          cell.style.gridColumn = (c + 1); cell.style.gridRow = (r + 2);
+          unit.appendChild(cell); pads[r][c] = cell;
+        }
+        const sb = makeCell("btn"); sb.style.setProperty("--c", "#ffb13b");
+        sb.dataset.kind = "side"; sb.dataset.idx = r;
+        sb.innerHTML = '<span>' + (r + 1) + '</span>';
+        sb.style.gridColumn = 9; sb.style.gridRow = (r + 2);
+        unit.appendChild(sb); sideBtns.push(sb);
+      }
+
+      /* ---------------------------------------------------------------- music helpers */
+      function pitchInfo(r, c) {
+        const sc = SCALES[state.scaleIdx].s, len = sc.length;
+        const rowSpan = len >= 12 ? 5 : len >= 6 ? 3 : 2;
+        const index = c + (7 - r) * rowSpan;          // bottom-left lowest
+        const oct = Math.floor(index / len);
+        const deg = ((index % len) + len) % len;
+        const midi = 48 + state.octave * 12 + oct * 12 + sc[deg];
+        return { freq: 440 * Math.pow(2, (midi - 69) / 12), root: (deg === 0) };
+      }
+
+      /* NOTE mode: chromatic isomorphic layout (a fourth per row).
+         Accidentals are playable but shown dim; scale tones glow. */
+      function noteChromatic(r, c) {
+        const semi = 36 + state.octave * 12 + c + (7 - r) * 5;
+        const rel = ((semi % 12) + 12) % 12;
+        const inScale = SCALES[state.scaleIdx].s.includes(rel);
+        return { freq: 440 * Math.pow(2, (semi - 69) / 12), inScale, root: (rel === 0) };
+      }
+
+      /* CHORD mode mirrors the Launchpad Pro: a Note Area on the left where every
+         pad is a single in-key note (rows climb the scale, columns stack chord
+         tones, so adjacent pads form a chord), plus one-tap chord columns on the
+         right (triad / 7th / triad+octave). Voicings stay 3-4 notes in one register
+         so they sound clean instead of muddy. */
+      function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+      function lighten(hex, amt) {            // blend a hex colour toward white (amt 0..1)
+        const n = parseInt(hex.slice(1), 16);
+        let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+        r = Math.round(r + (255 - r) * amt); g = Math.round(g + (255 - g) * amt); b = Math.round(b + (255 - b) * amt);
+        return "#" + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1);
+      }
+      function chordDegToMidi(index) {
+        const sc = SCALES[state.scaleIdx].s, len = sc.length;
+        const oct = Math.floor(index / len), deg = ((index % len) + len) % len;
+        return 48 + state.octave * 12 + oct * 12 + sc[deg];
+      }
+      function noteAreaFreq(r, c) {            // cols 0-4: a single note (stacked thirds)
+        const rb = 7 - r;                    // row from bottom = scale degree of the root
+        return mtof(chordDegToMidi(rb + 2 * c));
+      }
+      function chordColFreqs(r, c) {           // cols 5-7: a full chord
+        const rb = 7 - r;
+        const tones = c === 5 ? [0, 2, 4] : c === 6 ? [0, 2, 4, 6] : [0, 2, 4, 7];
+        return tones.map(t => mtof(chordDegToMidi(rb + t)));
+      }
+
+      /* ---------------------------------------------------------------- rendering */
+      function renderGrid() {
+        const m = state.mode;
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+          const p = pads[r][c];
+          p.className = "cell pad"; // reset
+          if (m === "SEQ") {
+            p.style.setProperty("--c", COLORS[r]);
+            if (state.patterns[state.activePat][r][c]) p.classList.add("lit");
+            else p.classList.add("tint");
+          } else if (m === "DRUMS") {
+            p.style.setProperty("--c", COLORS[c]);
+            p.classList.add("tint");
+          } else if (m === "KEYS") {
+            const info = pitchInfo(r, c);
+            p.style.setProperty("--c", info.root ? "#c45aff" : "#2e8bff");
+            p.classList.add("tint");
+          } else if (m === "NOTE") {
+            const info = noteChromatic(r, c);
+            p.style.setProperty("--c", info.root ? "#c45aff" : info.inScale ? "#2e8bff" : "#3a4250");
+            p.classList.add("tint");
+            if (!info.inScale && !info.root) p.classList.add("weak");
+          } else { // CHORD: note area (cols 0-4) + one-tap chord columns (5-7)
+            const rb = 7 - r;                           // row from bottom = chord root degree
+            if (c <= 4) {
+              const tonic = chordDegToMidi(rb + 2 * c) % 12 === 0;   // pitch class C = root
+              p.style.setProperty("--c",
+                tonic ? "#c45aff" :                    // home note (matches Note/Keys)
+                  c <= 2 ? "#2e8bff" :                    // triad tones (root, 3rd, 5th)
+                    "#23507f");                    // 7th / 9th colour tones (recede)
+            } else {
+              const base = c === 5 ? "#ff7b2e" : c === 6 ? "#ffae3b" : "#ff5a4d";
+              const homeChord = chordDegToMidi(rb) % 12 === 0;     // the i / tonic chord
+              p.style.setProperty("--c", homeChord ? lighten(base, 0.42) : base);
+            }
+            p.classList.add("tint");
+          }
+        }
+        applyBeat();
+      }
+      function applyBeat() {
+        // clear all beat marks
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) pads[r][c].classList.remove("beat");
+        if (state.mode === "SEQ" && state.playing && state.displayStep >= 0) {
+          for (let r = 0; r < 8; r++) pads[r][state.displayStep].classList.add("beat");
+        }
+      }
+      function renderButtons() {
+        topBtns.forEach(b => {
+          const id = b.dataset.id; let on = false;
+          if (id === "play") on = state.playing;
+          if (id === "seq") on = state.mode === "SEQ";
+          if (id === "drums") on = state.mode === "DRUMS";
+          if (id === "keys") on = state.mode === "KEYS";
+          if (id === "note") on = state.mode === "NOTE";
+          if (id === "chord") on = state.mode === "CHORD";
+          b.classList.toggle("lit", on);
+        });
+        sideBtns.forEach((b, i) => {
+          b.classList.toggle("lit", i === state.activePat);
+        });
+        document.getElementById("bpm").textContent = state.bpm;
+        document.getElementById("octVal").textContent = (state.octave > 0 ? "+" : "") + state.octave;
+        document.getElementById("scaleBtn").innerHTML = SCALES[state.scaleIdx].n;
+        // scale/oct matter for the melodic modes
+        const melodic = state.mode === "KEYS" || state.mode === "NOTE" || state.mode === "CHORD";
+        document.getElementById("scaleCtl").style.opacity = melodic ? 1 : 0.4;
+        document.getElementById("octCtl").style.opacity = melodic ? 1 : 0.4;
+      }
+
+      function flash(p) {
+        p.classList.add("hit");
+        setTimeout(() => p.classList.remove("hit"), 110);
+      }
+
+      /* ---------------------------------------------------------------- scheduler */
+      let nextStepTime = 0, currentStep = 0, timer = null;
+      const LOOKAHEAD = 25, SCHEDULE_AHEAD = 0.12;
+      const stepQueue = [];
+      function secPerStep() { return (60 / state.bpm) / 2; } // eighth notes
+
+      function scheduleStep(step, t) {
+        const pat = state.patterns[state.activePat];
+        for (let r = 0; r < 8; r++) if (pat[r][step]) playDrum(r, t, 0.95, 1);
+        stepQueue.push({ step, time: t });
+      }
+      function scheduler() {
+        while (nextStepTime < ctx.currentTime + SCHEDULE_AHEAD) {
+          scheduleStep(currentStep, nextStepTime);
+          nextStepTime += secPerStep();
+          currentStep = (currentStep + 1) % 8;
+        }
+      }
+      function startTransport() {
+        if (state.playing) return;
+        state.playing = true; currentStep = 0; nextStepTime = ctx.currentTime + 0.06;
+        timer = setInterval(scheduler, LOOKAHEAD);
+        requestAnimationFrame(visualLoop);
+        renderButtons();
+      }
+      function stopTransport() {
+        state.playing = false; clearInterval(timer); timer = null;
+        stepQueue.length = 0; state.displayStep = -1;
+        applyBeat(); renderButtons();
+      }
+      function visualLoop() {
+        if (!state.playing) return;
+        const now = ctx.currentTime;
+        while (stepQueue.length && stepQueue[0].time <= now) {
+          state.displayStep = stepQueue.shift().step;
+        }
+        applyBeat();
+        requestAnimationFrame(visualLoop);
+      }
+
+      /* ---------------------------------------------------------------- interaction: pads */
+      const activePtr = new Map(); // pointerId -> {pad, voice, paint}
+
+      function padAt(x, y) {
+        const el = document.elementFromPoint(x, y);
+        if (el && el.classList.contains("pad")) return el;
+        return null;
+      }
+      function voicesFor(mode, r, c) {
+        if (mode === "KEYS") { const i = pitchInfo(r, c); return [startVoice(i.freq, 0.85)]; }
+        if (mode === "NOTE") { const i = noteChromatic(r, c); return [startVoice(i.freq, 0.85)]; }
+        if (mode === "CHORD") {
+          if (c <= 4) return [startVoice(noteAreaFreq(r, c), 0.8)];
+          return chordColFreqs(r, c).map(f => startVoice(f, 0.5));
+        }
+        return [];
+      }
+      function stopVoices(st) { if (st.voices) { st.voices.forEach(v => v.stop()); st.voices = null; } }
+
+      function down(p, st) {
+        const r = +p.dataset.r, c = +p.dataset.c;
+        if (state.mode === "SEQ") {
+          const pat = state.patterns[state.activePat];
+          const nv = !pat[r][c]; pat[r][c] = nv; st.paint = nv; renderGrid();
+        } else if (state.mode === "DRUMS") {
+          playDrum(c, ctx.currentTime, 0.95, 0.55 + (7 - r) / 7 * 1.25); flash(p);
+        } else {
+          st.voices = voicesFor(state.mode, r, c);
+          p.classList.add("held");
+        }
+        st.pad = p;
+      }
+      function move(p, st) {
+        if (p === st.pad) return;
+        const r = +p.dataset.r, c = +p.dataset.c;
+        if (state.mode === "SEQ") {
+          state.patterns[state.activePat][r][c] = st.paint; renderGrid();
+        } else if (state.mode === "DRUMS") {
+          playDrum(c, ctx.currentTime, 0.95, 0.55 + (7 - r) / 7 * 1.25); flash(p);
+        } else {
+          stopVoices(st);
+          if (st.pad) st.pad.classList.remove("held");
+          st.voices = voicesFor(state.mode, r, c);
+          p.classList.add("held");
+        }
+        st.pad = p;
+      }
+      function up(st) {
+        stopVoices(st);
+        if (st.pad) st.pad.classList.remove("held");
+      }
+
+      unit.addEventListener("pointerdown", e => {
+        const t = e.target;
+        if (t.dataset.kind === "pad") {
+          e.preventDefault();
+          try { unit.setPointerCapture(e.pointerId); } catch (_) { }
+          const st = {};
+          activePtr.set(e.pointerId, st);
+          down(t, st);
+        } else if (t.dataset.kind === "top") {
+          e.preventDefault(); topAction(t.dataset.id, t);
+        } else if (t.dataset.kind === "side") {
+          e.preventDefault(); sideAction(+t.dataset.idx);
+        }
+      }, { passive: false });
+
+      unit.addEventListener("pointermove", e => {
+        const st = activePtr.get(e.pointerId);
+        if (!st) return;
+        e.preventDefault();
+        const p = padAt(e.clientX, e.clientY);
+        if (p) move(p, st);
+      }, { passive: false });
+
+      function release(e) {
+        const st = activePtr.get(e.pointerId);
+        if (!st) return;
+        up(st); activePtr.delete(e.pointerId);
+      }
+      unit.addEventListener("pointerup", release);
+      unit.addEventListener("pointercancel", release);
+      unit.addEventListener("lostpointercapture", e => { /* safety */ });
+      window.addEventListener("blur", () => { activePtr.forEach(up); activePtr.clear(); });
+
+      /* ---------------------------------------------------------------- interaction: controls */
+      function setMode(m) {
+        // release any held keys voices when leaving KEYS
+        activePtr.forEach(up); activePtr.clear();
+        state.mode = m; renderGrid(); renderButtons();
+      }
+      function topAction(id, el) {
+        flash2(el);
+        switch (id) {
+          case "play": startTransport(); break;
+          case "stop": stopTransport(); break;
+          case "seq": setMode("SEQ"); break;
+          case "drums": setMode("DRUMS"); break;
+          case "keys": setMode("KEYS"); break;
+          case "note": setMode("NOTE"); break;
+          case "chord": setMode("CHORD"); break;
+          case "clear":
+            state.patterns[state.activePat] = Array.from({ length: 8 }, () => new Array(8).fill(false));
+            if (state.mode === "SEQ") renderGrid();
+            break;
+        }
+      }
+      function sideAction(i) {
+        state.activePat = i;
+        renderButtons();
+        if (state.mode === "SEQ") renderGrid();
+      }
+      function flash2(el) { el.classList.add("lit"); setTimeout(() => renderButtons(), 90); }
+
+      document.getElementById("scaleBtn").addEventListener("click", () => {
+        state.scaleIdx = (state.scaleIdx + 1) % SCALES.length;
+        renderGrid(); renderButtons();
+      });
+      document.getElementById("octUp").addEventListener("click", () => {
+        state.octave = Math.min(3, state.octave + 1); renderGrid(); renderButtons();
+      });
+      document.getElementById("octDown").addEventListener("click", () => {
+        state.octave = Math.max(-3, state.octave - 1); renderGrid(); renderButtons();
+      });
+      document.getElementById("bpmDown").addEventListener("click", () => {
+        state.bpm = Math.max(50, state.bpm - 2); renderButtons();
+      });
+      document.getElementById("bpmUp").addEventListener("click", () => {
+        state.bpm = Math.min(200, state.bpm + 2); renderButtons();
+      });
+      const volEl = document.getElementById("vol"),
+        volFill = document.getElementById("volFill"),
+        volKnob = document.getElementById("volKnob");
+      let volDrag = false;
+      function setVol(v) {
+        v = Math.max(0, Math.min(1, v));
+        volFill.style.width = (v * 100) + "%";
+        volKnob.style.left = (v * 100) + "%";
+        if (master) master.gain.value = v;
+      }
+      function volFromEvent(e) {
+        const r = volEl.getBoundingClientRect();
+        setVol((e.clientX - r.left) / r.width);
+      }
+      volEl.addEventListener("pointerdown", e => {
+        e.preventDefault(); volDrag = true;
+        try { volEl.setPointerCapture(e.pointerId); } catch (_) { }
+        volFromEvent(e);
+      }, { passive: false });
+      volEl.addEventListener("pointermove", e => { if (volDrag) { e.preventDefault(); volFromEvent(e); } }, { passive: false });
+      volEl.addEventListener("pointerup", () => { volDrag = false; });
+      volEl.addEventListener("pointercancel", () => { volDrag = false; });
+      setVol(0.8);
+
+      /* Fullscreen handling.
+         iOS Safari fires an anti-phishing warning on rapid taps while using the
+         Fullscreen API (it mistakes drumming for typing on a fake keyboard), and
+         there is no site-side way to suppress it. So on iOS we skip the API and
+         point users to Add-to-Home-Screen, which is chrome-free with no warning.
+         Desktop/Android keep the real Fullscreen API; when already installed
+         (standalone) the button hides itself. */
+      const fsBtn = document.getElementById("fsBtn");
+      const docEl = document.documentElement;
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(html, ms) {
+        toast.innerHTML = html; toast.classList.add("show");
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), ms || 5200);
+      }
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const standalone = window.navigator.standalone === true ||
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: fullscreen)").matches;
+      function fsActive() { return document.fullscreenElement || document.webkitFullscreenElement; }
+      function fsLabel() { if (fsBtn.dataset.mode === "api") fsBtn.textContent = fsActive() ? "Exit" : "Fullscreen"; }
+      document.addEventListener("fullscreenchange", fsLabel);
+      document.addEventListener("webkitfullscreenchange", fsLabel);
+
+      if (standalone) {
+        fsBtn.style.display = "none";                       // already chrome-free
+      } else if (isIOS) {
+        fsBtn.textContent = "Fullscreen";
+        fsBtn.addEventListener("click", () => {
+          showToast("On iPad, real fullscreen comes from installing it: tap <b>Share</b> \u25b8 <b>Add to Home Screen</b>, then open Launchpad from the home screen \u2014 no Safari bars, no warnings.");
+        });
+      } else if (docEl.requestFullscreen || docEl.webkitRequestFullscreen) {
+        fsBtn.dataset.mode = "api";
+        fsBtn.addEventListener("click", () => {
+          if (fsActive()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+          else (docEl.requestFullscreen || docEl.webkitRequestFullscreen).call(docEl);
+        });
+      } else {
+        fsBtn.style.display = "none";
+      }
+
+      /* prevent gesture zoom on the whole doc */
+      document.addEventListener("gesturestart", e => e.preventDefault());
+      document.addEventListener("dblclick", e => e.preventDefault());
+
+      /* ---------------------------------------------------------------- demo pattern + start */
+      function seedDemo() {
+        const p = state.patterns[0];
+        [0, 4].forEach(s => p[0][s] = true);            // kick on 1 & 3
+        [2, 6].forEach(s => p[1][s] = true);            // snare on 2 & 4
+        [0, 1, 2, 3, 4, 5, 6, 7].forEach(s => { if (s % 2 === 0) p[2][s] = true; }); // hats
+      }
+
+      document.getElementById("go").addEventListener("click", function () {
+        buildAudio();
+        if (ctx.state === "suspended") ctx.resume();
+        document.getElementById("gate").classList.add("hide");
+        seedDemo();
+        renderGrid(); renderButtons();
+      });
+
+    })();
+  </script>
+</body>
+
+</html>
